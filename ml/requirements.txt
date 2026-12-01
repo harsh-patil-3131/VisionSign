@@ -1,0 +1,8 @@
+# Stage 2 training / data collection (separate virtual environment from the backend)
+tensorflow>=2.16
+tf2onnx>=1.16
+onnx>=1.16
+onnxruntime>=1.18
+mediapipe>=0.10
+opencv-python>=4.9
+numpy>=1.26

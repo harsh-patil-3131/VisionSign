@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --color-brand-50: #eaf7fe;
+  --color-brand-100: #d2effd;
+  --color-brand-200: #a6dffb;
+  --color-brand-400: #49c0f8;
+  --color-brand-500: #1cb0f6;
+  --color-brand-600: #1899d6;
+  --color-brand-700: #1179b0;
+
+  --color-sun-100: #fff5cc;
+  --color-sun-400: #ffd43b;
+  --color-sun-500: #ffc800;
+  --color-sun-600: #e5a800;
+
+  --color-leaf-100: #dcfce7;
+  --color-leaf-500: #58cc02;
+  --color-leaf-600: #46a302;
+
+  --color-flame-100: #ffe8d6;
+  --color-flame-500: #ff9600;
+
+  --color-ink-900: #3c3c3c;
+  --color-ink-700: #4b4b4b;
+  --color-ink-500: #777777;
+  --color-ink-300: #afafaf;
+  --color-line: #e5e5e5;
+  --color-canvas: #f7f8fc;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chunky "pressable" buttons and cards, typical of language-learning apps (report §4.2) */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold uppercase tracking-wider transition select-none disabled:cursor-not-allowed disabled:opacity-50 border-2 border-b-4 active:border-b-2 active:translate-y-[2px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200;
+  }
+  .btn-primary {
+    @apply bg-brand-500 border-brand-600 text-white hover:bg-brand-400;
+  }
+  .btn-sun {
+    @apply bg-sun-500 border-sun-600 text-ink-900 hover:bg-sun-400;
+  }
+  .btn-success {
+    @apply bg-leaf-500 border-leaf-600 text-white hover:brightness-105;
+  }
+  .btn-danger {
+    @apply bg-red-500 border-red-700 text-white hover:bg-red-400;
+  }
+  .btn-ghost {
+    @apply bg-white border-line text-ink-700 hover:bg-gray-50;
+  }
+  .card {
+    @apply rounded-3xl border-2 border-b-4 border-line bg-white;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-line bg-gray-50 px-4 py-3 text-base font-semibold text-ink-900 placeholder:text-ink-300 focus:border-brand-400 focus:bg-white focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-ink-500;
+  }
+  .eyebrow {
+    @apply flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider;
+  }
+}
